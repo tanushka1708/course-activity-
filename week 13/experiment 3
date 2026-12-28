@@ -1,0 +1,36 @@
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+struct student {
+    char name[20];
+    int telugu;
+    int english;
+    int hindi;
+    int maths;
+    int science;
+    int social;
+};
+int main(int argc, char *argv[]) {
+    // Check if all 7 arguments (plus program name = 8) are provided
+    if (argc < 8) {
+        printf("Usage: %s <name> <telugu> <english> <hindi> <maths> <science> <social>\n", argv[0]);
+        return 1;
+    }
+    struct student s;
+    int total;
+    // Use strncpy to prevent buffer overflow if name > 19 chars
+    strncpy(s.name, argv[1], sizeof(s.name) - 1);
+    s.name[sizeof(s.name) - 1] = '\0';
+    s.telugu = atoi(argv[2]);
+    s.english = atoi(argv[3]);
+    s.hindi = atoi(argv[4]);
+    s.maths = atoi(argv[5]);
+    s.science = atoi(argv[6]);
+    s.social = atoi(argv[7]);
+    total = s.telugu + s.english + s.hindi + s.maths + s.science + s.social;
+    printf("Student Details:\n");
+    printf("Name = %s\nTelugu = %d\nEnglish = %d\nHindi = %d\nMaths = %d\nScience = %d\nSocial = %d\n",
+           s.name, s.telugu, s.english, s.hindi, s.maths, s.science, s.social);
+    printf("Total Marks = %d\n", total);
+    return 0;
+}
