@@ -1,0 +1,48 @@
+#include <stdio.h>
+int main(int argc, char *argv[])
+{
+    // Check if enough command-line arguments are provided
+    if (argc < 4) {
+        printf("Usage: %s <file1> <file2> <file3>\n", argv[0]);
+        return -1;
+    }
+    FILE *fp1, *fp2, *fp3; 
+    int ch; 
+    fp1 = fopen(argv[1], "w+");
+    if (fp1 == NULL) 
+    {
+        printf("Cannot open file 1\n");
+        return -1;
+    } 
+    fprintf(fp1, "hai seenu\n"); // Writing text to file1 
+    rewind(fp1);
+    fp2 = fopen(argv[2], "w+"); 
+    if (fp2 == NULL)
+    { 
+        printf("Cannot open file 2\n"); 
+        return -1;
+    }
+    fprintf(fp2, "how are you?"); // Writing text to file2 
+    rewind(fp2); 
+    fp3 = fopen(argv[3], "w+"); 
+    if (fp3 == NULL) 
+    { 
+        printf("Cannot open file 3\n");
+        return -1;
+    }
+    // Copying file 1 to file 3
+    while ((ch = fgetc(fp1)) != EOF) 
+        fputc(ch, fp3); 
+    // Copying file 2 to file 3
+    while ((ch = fgetc(fp2)) != EOF) 
+        fputc(ch, fp3); 
+    rewind(fp3); 
+    printf("f1.txt and f2.txt successfully merged into f3.txt");
+    printf("\nContents of f3.txt:\n");
+    while ((ch = fgetc(fp3)) != EOF) 
+        putchar(ch); 
+    fclose(fp1);
+    fclose(fp2);
+    fclose(fp3);
+    return 0;
+}
